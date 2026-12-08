@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
-"""The Office One-Liner Open — make.fun bounty entry."""
+"""Deterministic entrypoint for The Office One-Liner Open.
 
-ENTRY = "We call it a 'quick sync' because 'hour-long ambush with no agenda' wouldn't fit on the invite."
-# One line, no setup beyond the jargon itself: the punch lands on "invite".
+Writes the one-line office joke to /output/entry.txt.
+Pure standard library, no input, no randomness: every run
+produces byte-identical output.
+"""
+
+import os
+
+ENTRY = "My calendar has three meetings: the 15-minute one that takes an hour, the hour one that takes a morning, and the 'quick sync' that ate my entire Tuesday."
+# Deterministic by construction: ENTRY is a fixed literal, so every run writes identical bytes.
 
 
 def main():
+    os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    print(ENTRY)
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
